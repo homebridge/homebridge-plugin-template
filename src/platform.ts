@@ -20,10 +20,8 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
   public readonly discoveredCacheUUIDs: string[] = [];
 
   // This is only required when using Custom Services and Characteristics not support by HomeKit
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  public readonly CustomServices: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  public readonly CustomCharacteristics: any;
+  public readonly CustomServices: EveHomeKitTypes['Services'];
+  public readonly CustomCharacteristics: EveHomeKitTypes['Characteristics'];
 
   constructor(
     public readonly log: Logging,
@@ -34,8 +32,9 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
     this.Characteristic = api.hap.Characteristic;
 
     // This is only required when using Custom Services and Characteristics not support by HomeKit
-    this.CustomServices = new EveHomeKitTypes(this.api).Services;
-    this.CustomCharacteristics = new EveHomeKitTypes(this.api).Characteristics;
+    const eveTypes = new EveHomeKitTypes(this.api);
+    this.CustomServices = eveTypes.Services;
+    this.CustomCharacteristics = eveTypes.Characteristics;
 
     this.log.debug('Finished initializing platform:', this.config.name);
 

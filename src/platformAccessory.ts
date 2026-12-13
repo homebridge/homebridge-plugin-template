@@ -1,4 +1,5 @@
 import type { CharacteristicValue, PlatformAccessory, Service } from 'homebridge';
+import type { EveServiceName } from 'homebridge-lib/EveHomeKitTypes';
 
 import type { ExampleHomebridgePlatform } from './platform.js';
 
@@ -32,10 +33,12 @@ export class ExamplePlatformAccessory {
     // get the LightBulb service if it exists, otherwise create a new LightBulb service
     // you can create multiple services for each accessory
 
-    if (accessory.context.device.CustomService) {
+    // The context holds whatever was stored in `discoverDevices`, so say which Eve service name it is
+    const customService = accessory.context.device.CustomService as EveServiceName | undefined;
+    if (customService) {
       // This is only required when using Custom Services and Characteristics not support by HomeKit
-      this.service = this.accessory.getService(this.platform.CustomServices[accessory.context.device.CustomService]) ||
-        this.accessory.addService(this.platform.CustomServices[accessory.context.device.CustomService]);
+      this.service = this.accessory.getService(this.platform.CustomServices[customService]) ||
+        this.accessory.addService(this.platform.CustomServices[customService]);
     } else {
       this.service = this.accessory.getService(this.platform.Service.Lightbulb) || this.accessory.addService(this.platform.Service.Lightbulb);
     }
