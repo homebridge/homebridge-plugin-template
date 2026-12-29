@@ -174,7 +174,7 @@ sudo npm install -g homebridge-example-plugin@beta
 
 ### Best Practices
 
-Homebridge checks plugins automatically. A plugin that passes is **Certified by Homebridge**, and the Homebridge UI shows this to users from v5.31.1. Consider creating your plugin with these checks in mind. This will help you to create a plugin that is easy to use and works well with Homebridge.
+A plugin can be **Certified by Homebridge**, and the Homebridge UI shows this to users from v5.31.1. There are two steps: automatic checks, and then a friendly look at your code. Consider creating your plugin with these checks in mind. This will help you to create a plugin that is easy to use and works well with Homebridge.
 The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) wiki page lists what is checked, and how to ask for the checks when your plugin is on npm.
 
 ### Useful Links
