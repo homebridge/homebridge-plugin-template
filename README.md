@@ -144,6 +144,10 @@ npm version update
 npm version patch
 ```
 
+### Test Before You Publish
+
+You can run the automatic checks of [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) before you publish a version. On GitHub, open the **Actions** page of your repository, choose **Homebridge Checks**, and click **Run workflow**. The result is in the summary of the run.
+
 ### Publish Package
 
 When you are ready to publish your plugin to [npm](https://www.npmjs.com/), make sure you have removed the `private` attribute from the [`package.json`](./package.json) file then run:

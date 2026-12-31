@@ -1,0 +1,12 @@
+name: Homebridge Checks
+
+# Runs the automatic checks of "Certified by Homebridge" on your code, and publishes nothing.
+# Start it by hand on the Actions page. To run it for each push too, use: on: [push, workflow_dispatch]
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: homebridge/plugins/.github/workflows/check-plugin.yml@latest
