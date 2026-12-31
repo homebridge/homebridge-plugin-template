@@ -184,7 +184,7 @@ Keep the [checks for certified plugins](https://developers.homebridge.io/#/certi
 
 When your plugin is on npm, you can ask for it to be [Certified by Homebridge](https://developers.homebridge.io/#/certification/get-certified). The Homebridge UI shows this to users from v5.31.1, as a green shield. There are two steps:
 
-1. **Automatic checks.** Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. The checks start by themselves, and you have the result after a few minutes.
+1. **Automatic checks.** Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=1_check-request.yml) request. The checks start by themselves, and you have the result after a few minutes.
 2. **[A friendly look at your code](https://developers.homebridge.io/#/certification/get-certified#a-friendly-look-at-your-code).** When the checks pass, we read the code. Then we certify the plugin, or tell you what we would like to see changed first. This can take a few days.
 
 Is this your first plugin? You are very welcome, and nobody expects it to be perfect. If something is not clear, ask on your request or on the [Homebridge Discord](https://discord.gg/A7nCjbz).
