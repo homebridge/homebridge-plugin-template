@@ -48,6 +48,7 @@ Open the [`package.json`](./package.json) and change the following attributes:
 - `repository.url` - link to your GitHub repo
 - `bugs.url` - link to your GitHub repo issues page
 - `keywords` - the template ships with `homebridge-plugin` (required) and `supports-hap` (the plugin publishes accessories over HAP, which template-based plugins do). Add `supports-matter` if your plugin also registers Matter accessories itself — see the [Matter Plugins](https://github.com/homebridge/homebridge/wiki/Matter-Plugins) wiki page
+  - add your own keywords too, such as the brand of your device, so users can find your plugin
 
 When you are ready to publish the plugin you should set `private` to false, or remove the attribute entirely.
 
@@ -203,6 +204,15 @@ When your plugin is on npm, you can ask for it to be [Certified by Homebridge](h
 
 1. **Automatic checks.** Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=1_check-request.yml) request. The checks start by themselves, and you have the result after a few minutes.
 2. **[A friendly look at your code](https://developers.homebridge.io/#/certification/get-certified#a-friendly-look-at-your-code).** When the checks pass, we read the code. Then we certify the plugin, or tell you what we would like to see changed first. This can take a few days.
+
+Some of the automatic checks look at your GitHub repository, and this template cannot set that up for you. Do these before you open the request:
+
+- **Push the version that is on npm to GitHub.** The `package.json` on GitHub needs the same version as npm, or a newer one.
+- **Make a release on GitHub**, such as `v1.0.0`, with a few words about what is new. Do this for each version.
+- **Enable private vulnerability reporting.** In the settings of your repository, go to "Advanced Security" and enable "Private vulnerability reporting". Then people can tell you about a security problem in private.
+- **Enable issues**, so users can report a problem. They are on in a repository made with *Use This Template*, and off in a fork.
+
+A tip, which you do not have to follow: publish from a GitHub workflow with [trusted publishing](https://docs.npmjs.com/trusted-publishers). Then npm shows that the package was built from your public code, and you need no npm token.
 
 Is this your first plugin? You are very welcome, and nobody expects it to be perfect. If something is not clear, ask on your request or on the [Homebridge Discord](https://discord.gg/A7nCjbz).
 
