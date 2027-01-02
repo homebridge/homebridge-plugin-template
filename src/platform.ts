@@ -15,9 +15,8 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
   public readonly Service: typeof Service;
   public readonly Characteristic: typeof Characteristic;
 
-  // this is used to track restored cached accessories
+  // this is used to track restored cached accessories, and the ones that were added later
   public readonly accessories: Map<string, PlatformAccessory> = new Map();
-  public readonly discoveredCacheUUIDs: string[] = [];
 
   // this is used to track the handler of each accessory, so its timers can be stopped
   public readonly accessoryHandlers: Map<string, ExamplePlatformAccessory> = new Map();
@@ -102,6 +101,9 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
       },
     ];
 
+    // the devices of this run. Start with an empty list each time, so that this method can run more than once
+    const discoveredUUIDs: string[] = [];
+
     // loop over the discovered devices and register each one if it has not already been registered
     for (const device of exampleDevices) {
       // generate a unique id for the accessory this should be generated from
@@ -121,9 +123,11 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
         // existingAccessory.context.device = device;
         // this.api.updatePlatformAccessories([existingAccessory]);
 
-        // create the accessory handler for the restored accessory
+        // create the accessory handler for the restored accessory, if it does not have one yet
         // this is imported from `platformAccessory.ts`
-        this.accessoryHandlers.set(uuid, new ExamplePlatformAccessory(this, existingAccessory));
+        if (!this.accessoryHandlers.has(uuid)) {
+          this.accessoryHandlers.set(uuid, new ExamplePlatformAccessory(this, existingAccessory));
+        }
 
         // it is possible to remove platform accessories at any time using `api.unregisterPlatformAccessories`, e.g.:
         // remove platform accessories when no longer present
@@ -146,19 +150,27 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
 
         // link the accessory to your platform
         this.api.registerPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [accessory]);
+
+        // remember it, so it is not registered again when this method runs a second time
+        this.accessories.set(uuid, accessory);
       }
 
-      // push into discoveredCacheUUIDs
-      this.discoveredCacheUUIDs.push(uuid);
+      // push into discoveredUUIDs
+      discoveredUUIDs.push(uuid);
     }
 
     // you can also deal with accessories from the cache which are no longer present by removing them from Homebridge
     // for example, if your plugin logs into a cloud account to retrieve a device list, and a user has previously removed a device
     // from this cloud account, then this device will no longer be present in the device list but will still be in the Homebridge cache
     for (const [uuid, accessory] of this.accessories) {
-      if (!this.discoveredCacheUUIDs.includes(uuid)) {
+      if (!discoveredUUIDs.includes(uuid)) {
         this.log.info('Removing existing accessory from cache:', accessory.displayName);
         this.api.unregisterPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [accessory]);
+
+        // stop its timers, and forget it
+        this.accessoryHandlers.get(uuid)?.stop();
+        this.accessoryHandlers.delete(uuid);
+        this.accessories.delete(uuid);
       }
     }
   }
