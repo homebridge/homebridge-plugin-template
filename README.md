@@ -86,6 +86,19 @@ You can now start Homebridge, use the `-D` flag, so you can see debug log messag
 homebridge -D
 ```
 
+This works when Homebridge is installed globally with the same Node.js and npm that you run `npm link` with.
+
+The Homebridge Raspberry Pi image and the apt package have their own Node.js under `/opt/homebridge`, and keep the plugins in `/var/lib/homebridge`. There, open the Homebridge shell with `sudo hb-shell`, and make the link from the plugin folder:
+
+```shell
+cd /var/lib/homebridge
+npm link /path/to/your/plugin
+```
+
+The user that Homebridge runs as must be able to read the folder of your plugin.
+
+The easier way while you develop is `npm run watch`, see below.
+
 ### Watch For Changes and Build Automatically
 
 If you want to have your code compile automatically as you make changes, and restart Homebridge automatically between changes, you first need to add your plugin as a platform in `./test/hbConfig/config.json`:
@@ -113,7 +126,7 @@ and then you can run:
 npm run watch
 ```
 
-This will launch an instance of Homebridge in debug mode which will restart every time you make a change to the source code. It will load the config stored in the default location under `~/.homebridge`. You may need to stop other running instances of Homebridge while using this command to prevent conflicts. You can adjust the Homebridge startup command in the [`nodemon.json`](./nodemon.json) file.
+This will launch an instance of Homebridge in debug mode which will restart every time you make a change to the source code. It uses the config in `./test/hbConfig`, so your own Homebridge and its settings in `~/.homebridge` are not touched. You may still need to stop other running instances of Homebridge while using this command to prevent conflicts, for example when two use the same port. You can adjust the Homebridge startup command in the [`nodemon.json`](./nodemon.json) file.
 
 ### Customise Plugin
 
@@ -193,4 +206,4 @@ Is this your first plugin? You are very welcome, and nobody expects it to be per
 
 Note these links are here for help but are not supported/verified by the Homebridge team
 
-- [Custom Characteristics](https://github.com/homebridge/homebridge-plugin-template/issues/20)
+- [Custom Services & Characteristics](https://developers.homebridge.io/#/api/custom-services-characteristics)
