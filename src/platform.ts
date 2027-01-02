@@ -162,6 +162,10 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
     // you can also deal with accessories from the cache which are no longer present by removing them from Homebridge
     // for example, if your plugin logs into a cloud account to retrieve a device list, and a user has previously removed a device
     // from this cloud account, then this device will no longer be present in the device list but will still be in the Homebridge cache
+    //
+    // IMPORTANT: only do this after the device list was really loaded. When the request failed or the answer was empty
+    // (no internet, a wrong password, a server error), do not get here: throw the error, or return before this loop.
+    // A removed accessory loses its room and its automations in the Home app, and the user has to set it up again.
     for (const [uuid, accessory] of this.accessories) {
       if (!discoveredUUIDs.includes(uuid)) {
         this.log.info('Removing existing accessory from cache:', accessory.displayName);

@@ -118,6 +118,9 @@ export class ExamplePlatformAccessory {
     this.exampleStates.On = value as boolean;
 
     this.platform.log.debug('Set Characteristic On ->', value);
+
+    // if the command failed, do not only write it to the log: throw an error, so the Home app shows that it did not work
+    // throw new this.platform.api.hap.HapStatusError(this.platform.api.hap.HAPStatus.SERVICE_COMMUNICATION_FAILURE);
   }
 
   /**
@@ -141,7 +144,8 @@ export class ExamplePlatformAccessory {
 
     this.platform.log.debug('Get Characteristic On ->', isOn);
 
-    // if you need to return an error to show the device as "Not Responding" in the Home app:
+    // if you do not know the state, for example because the device does not answer, do not return a made-up value.
+    // return an error to show the device as "No Response" in the Home app:
     // throw new this.platform.api.hap.HapStatusError(this.platform.api.hap.HAPStatus.SERVICE_COMMUNICATION_FAILURE);
 
     return isOn;
