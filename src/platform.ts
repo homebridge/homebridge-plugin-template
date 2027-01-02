@@ -45,10 +45,15 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
     // Dynamic Platform plugins should only register new accessories after this event was fired,
     // in order to ensure they weren't added to homebridge already. This event can also be used
     // to start discovery of new accessories.
-    this.api.on('didFinishLaunching', () => {
+    this.api.on('didFinishLaunching', async () => {
       log.debug('Executed didFinishLaunching callback');
       // run the method to discover / register your devices as accessories
-      this.discoverDevices();
+      // an error that nothing catches stops Homebridge, for example when there is no internet, so catch it here
+      try {
+        await this.discoverDevices();
+      } catch (error) {
+        this.log.error('Could not discover the devices:', error);
+      }
     });
 
     // When this event is fired it means Homebridge is stopping.
@@ -76,10 +81,10 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
    * Accessories must only be registered once, previously created accessories
    * must not be registered again to prevent "duplicate UUID" errors.
    */
-  discoverDevices() {
+  async discoverDevices() {
     // EXAMPLE ONLY
     // A real plugin you would discover accessories from the local network, cloud services
-    // or a user-defined array in the platform config.
+    // or a user-defined array in the platform config. That takes time and can fail, so this method is `async`.
     const exampleDevices = [
       {
         exampleUniqueId: 'ABCD',
