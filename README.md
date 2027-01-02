@@ -101,10 +101,14 @@ The easier way while you develop is `npm run watch`, see below.
 
 ### Watch For Changes and Build Automatically
 
-If you want to have your code compile automatically as you make changes, and restart Homebridge automatically between changes, you first need to add your plugin as a platform in `./test/hbConfig/config.json`:
+If you want to have your code compile automatically as you make changes, and restart Homebridge automatically between changes, you first need to add your plugin to `./test/hbConfig/config.json`: its name in `plugins`, as Homebridge only loads the plugins in that list, and its platform in `platforms`:
 ```
 {
 ...
+    "plugins": [
+        "<PLUGIN_NAME>",
+        "homebridge-config-ui-x"
+    ],
     "platforms": [
         {
             "name": "Config",
