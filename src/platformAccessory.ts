@@ -10,6 +10,7 @@ import type { ExampleHomebridgePlatform } from './platform.js';
  */
 export class ExamplePlatformAccessory {
   private service: Service;
+  private motionTimer: ReturnType<typeof setInterval>;
 
   /**
    * These are just used to create a working example
@@ -87,7 +88,7 @@ export class ExamplePlatformAccessory {
      *
      */
     let motionDetected = false;
-    setInterval(() => {
+    this.motionTimer = setInterval(() => {
       // EXAMPLE - inverse the trigger
       motionDetected = !motionDetected;
 
@@ -98,6 +99,14 @@ export class ExamplePlatformAccessory {
       this.platform.log.debug('Triggering motionSensorOneService:', motionDetected);
       this.platform.log.debug('Triggering motionSensorTwoService:', !motionDetected);
     }, 10000);
+  }
+
+  /**
+   * Stop everything that this accessory started, such as timers and open connections.
+   * The platform calls this when Homebridge stops.
+   */
+  stop() {
+    clearInterval(this.motionTimer);
   }
 
   /**

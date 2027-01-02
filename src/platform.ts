@@ -19,6 +19,9 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
   public readonly accessories: Map<string, PlatformAccessory> = new Map();
   public readonly discoveredCacheUUIDs: string[] = [];
 
+  // this is used to track the handler of each accessory, so its timers can be stopped
+  public readonly accessoryHandlers: Map<string, ExamplePlatformAccessory> = new Map();
+
   // This is only required when using Custom Services and Characteristics not support by HomeKit
   public readonly CustomServices: EveHomeKitTypes['Services'];
   public readonly CustomCharacteristics: EveHomeKitTypes['Characteristics'];
@@ -46,6 +49,14 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
       log.debug('Executed didFinishLaunching callback');
       // run the method to discover / register your devices as accessories
       this.discoverDevices();
+    });
+
+    // When this event is fired it means Homebridge is stopping.
+    // Stop your timers and close your connections here, so nothing keeps running during the shutdown.
+    this.api.on('shutdown', () => {
+      for (const handler of this.accessoryHandlers.values()) {
+        handler.stop();
+      }
     });
   }
 
@@ -107,7 +118,7 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
 
         // create the accessory handler for the restored accessory
         // this is imported from `platformAccessory.ts`
-        new ExamplePlatformAccessory(this, existingAccessory);
+        this.accessoryHandlers.set(uuid, new ExamplePlatformAccessory(this, existingAccessory));
 
         // it is possible to remove platform accessories at any time using `api.unregisterPlatformAccessories`, e.g.:
         // remove platform accessories when no longer present
@@ -126,7 +137,7 @@ export class ExampleHomebridgePlatform implements DynamicPlatformPlugin {
 
         // create the accessory handler for the newly create accessory
         // this is imported from `platformAccessory.ts`
-        new ExamplePlatformAccessory(this, accessory);
+        this.accessoryHandlers.set(uuid, new ExamplePlatformAccessory(this, accessory));
 
         // link the accessory to your platform
         this.api.registerPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [accessory]);
